@@ -4,9 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sticker Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Bungee&family=Fredoka:wght@600;700&family=Luckiest+Guy&family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
+<meta name="description" content="Make badges, bursts and photo stickers in your browser.">
+<meta property="og:title" content="Sticker Studio">
+<meta property="og:description" content="Make badges, bursts and photo stickers.">
+<meta property="og:url" content="https://officialraynestorm-afk.github.io/sticker-studio/">
+<meta property="og:image" content="https://officialraynestorm-afk.github.io/sticker-studio/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Bungee&family=Fredoka:wght@600;700&family=Luckiest+Guy&family=Pacifico&family=Righteous&family=Bangers&family=Chewy&family=Creepster&family=Lobster&family=Monoton&family=Permanent+Marker&family=Press+Start+2P&family=Rubik+Bubbles&family=Shrikhand&family=Titan+One&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <style>
 :root{--bg:#0b0d12;--card:#151922;--line:#232a36;--ink:#eef2f7;--dim:#8b96a8;--acc:#ff7a45;--acc2:#5eead4}
@@ -15,9 +19,9 @@ body{margin:0 auto;max-width:820px;padding:18px 16px 70px;background:radial-grad
 h1{font-size:22px;margin:4px 0 2px;letter-spacing:-.4px}
 .sub{color:var(--dim);font-size:13px;margin-bottom:16px}
 label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--dim);margin:15px 0 6px}
-input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:13px;font-size:16px;font-family:inherit}
-textarea{min-height:64px}
-.row{display:flex;gap:10px}.row>*{flex:1}
+input,select{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:13px;font-size:16px;font-family:inherit}
+input[type=color]{height:50px;padding:6px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
 .tabs{display:flex;gap:8px;margin:14px 0 4px}
 .tab{flex:1;text-align:center;padding:11px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--dim)}
 .tab.on{background:var(--acc);color:#221005;border-color:var(--acc)}
@@ -29,67 +33,73 @@ button.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line
 .cell{background:repeating-conic-gradient(#1b2130 0% 25%,#161b26 0% 50%) 50%/18px 18px;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
 .cell img{width:100%;display:block;aspect-ratio:1;object-fit:contain}
 .cell span{position:absolute;left:6px;bottom:5px;font-size:10px;background:#000a;padding:2px 6px;border-radius:6px}
+.foot{text-align:center;padding:20px}.foot a{color:var(--acc2)}
 .hide{display:none}
 </style>
 </head>
 <body>
 <h1>Sticker Studio</h1>
 <div class="sub">Badges, bubble type, bursts and photo stickers. Every render is unique. 512px PNG out.</div>
-
 <div class="tabs">
   <div class="tab on" data-mode="badge">Text badge</div>
   <div class="tab" data-mode="photo">Photo sticker</div>
 </div>
-
 <label for="text">Words on it</label>
 <input id="text" value="MUD SEASON SURVIVOR" autocapitalize="characters" spellcheck="false">
-
 <div class="row">
-  <div>
-    <label for="font">Font</label>
-    <select id="font">
-      <option>Auto mix</option><option>Anton</option><option>Archivo Black</option>
-      <option>Bebas Neue</option><option>Bungee</option><option>Fredoka</option>
-      <option>Luckiest Guy</option><option>Righteous</option><option>Pacifico</option>
-    </select>
-  </div>
-  <div>
-    <label for="shape">Shape</label>
-    <select id="shape">
-      <option>Auto mix</option><option>Circle</option><option>Rounded</option>
-      <option>Burst</option><option>Shield</option>
-    </select>
-  </div>
+  <div><label for="font">Font</label><select id="font"><option>Auto mix</option></select></div>
+  <div><label for="shape">Shape</label><select id="shape"><option>Auto mix</option></select></div>
 </div>
-
+<label for="color">Colors</label>
+<select id="color"><option>Auto mix</option><option>My colors</option></select>
+<div class="row hide" id="mine">
+  <div><label for="c1">Color 1</label><input type="color" id="c1" value="#c4161c"></div>
+  <div><label for="c2">Color 2</label><input type="color" id="c2" value="#ff8fab"></div>
+  <div><label for="ci">Text</label><input type="color" id="ci" value="#111111"></div>
+</div>
 <div class="row">
-  <div>
-    <label for="count">How many</label>
-    <select id="count"><option>15</option><option selected>20</option><option>30</option></select>
-  </div>
-  <div>
-    <label for="base">File name</label>
-    <input id="base" value="sticker" autocapitalize="off" autocorrect="off" spellcheck="false">
-  </div>
+  <div><label for="count">How many</label><select id="count"><option>15</option><option selected>20</option><option>30</option></select></div>
+  <div><label for="base">File name</label><input id="base" value="sticker" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
 </div>
-
 <div id="photoRow" class="hide">
   <label for="file">Photo or saved image</label>
   <input id="file" type="file" accept="image/*">
   <label for="cap">Caption (optional)</label>
   <input id="cap" placeholder="leave blank for none" autocapitalize="characters">
 </div>
-
 <button id="go">Forge pack</button>
 <button id="zip" class="ghost hide">Download all as zip</button>
 <div class="status" id="status"></div>
 <div class="grid" id="grid"></div>
-
+<p class="foot">
+<a href="https://ko-fi.com/tipraynenotcows">Tip me on Ko-fi</a> ·
+<a href="support.html">Send X Money</a><br><br>
+<a href="how-to.html">How to</a> ·
+<a href="about.html">About</a> ·
+<a href="contact.html">Contact</a> ·
+<a href="privacy.html">Privacy</a>
+</p>
 <script>
 const S=512;
 const $=s=>document.querySelector(s);
 const grid=$('#grid'), status=$('#status');
 let results=[], mode='badge', photoImg=null;
+const FONTS=['Anton','Archivo Black','Bebas Neue','Bungee','Fredoka','Luckiest Guy','Righteous','Pacifico','Bangers','Chewy','Creepster','Lobster','Monoton','Permanent Marker','Press Start 2P','Rubik Bubbles','Shrikhand','Titan One'];
+const SHAPES=['Circle','Rounded','Burst','Shield','Heart','Hexagon','Seal','Square'];
+const PALS=[
+['Fire','#ff4d4d','#ffb703','#241b16'],['Ocean','#7bdff2','#4361ee','#0b132b'],['Berry','#f72585','#7209b7','#2b0a3d'],
+['Lime','#a3e635','#16a34a','#14290f'],['Orange','#fbbf24','#f97316','#3a1c05'],['Silver','#e5e7eb','#9ca3af','#111827'],
+['Sky','#22d3ee','#0ea5e9','#062a3a'],['Rose','#fb7185','#be123c','#3b0713'],['Grape','#c084fc','#6d28d9','#1e0b3a'],
+['Lemon lime','#fde68a','#84cc16','#1f2a05'],['Slate','#0f172a','#334155','#f8fafc'],['Blush','#ff8fab','#ffb3c6','#4a0d1c'],
+['Cherry','#e11d2e','#7f0d16','#ffffff'],['Leopard','#d9a15b','#8a5a2b','#1c1008'],['Hot pink','#ff2e93','#ff9ecb','#3d0a22'],
+['Money','#3fa34d','#b7e4a8','#0f2b14'],['Midnight','#111827','#3730a3','#ffffff'],['Cotton candy','#a5d8ff','#ffc2e2','#3b2a5a'],
+['Sunset','#ff6b35','#7b2cbf','#ffffff'],['Black and gold','#111111','#3a2f0b','#f5c542']
+].map(([name,a,b,ink])=>({name,bg:[a,b],ink,dot:'#ffffff'}));
+
+FONTS.forEach(f=>$('#font').add(new Option(f)));
+SHAPES.forEach(f=>$('#shape').add(new Option(f)));
+PALS.forEach(p=>$('#color').add(new Option(p.name)));
+$('#color').addEventListener('change',()=>$('#mine').classList.toggle('hide',$('#color').value!=='My colors'));
 
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
@@ -105,40 +115,31 @@ $('#file').addEventListener('change', e=>{
   img.src=URL.createObjectURL(f);
 });
 
-const FONTS=['Anton','Archivo Black','Bebas Neue','Bungee','Fredoka','Luckiest Guy','Righteous','Pacifico'];
-const PALS=[
- {bg:['#ff4d4d','#ffb703'],ink:'#241b16',dot:'#ffd166'},
- {bg:['#7bdff2','#4361ee'],ink:'#0b132b',dot:'#b8f2e6'},
- {bg:['#f72585','#7209b7'],ink:'#2b0a3d',dot:'#ffd6ff'},
- {bg:['#a3e635','#16a34a'],ink:'#14290f',dot:'#d9f99d'},
- {bg:['#fbbf24','#f97316'],ink:'#3a1c05',dot:'#fed7aa'},
- {bg:['#e5e7eb','#9ca3af'],ink:'#111827',dot:'#f9fafb'},
- {bg:['#22d3ee','#0ea5e9'],ink:'#062a3a',dot:'#cffafe'},
- {bg:['#fb7185','#be123c'],ink:'#3b0713',dot:'#fecdd3'},
- {bg:['#c084fc','#6d28d9'],ink:'#1e0b3a',dot:'#e9d5ff'},
- {bg:['#fde68a','#84cc16'],ink:'#1f2a05',dot:'#ecfccb'},
- {bg:['#0f172a','#334155'],ink:'#f8fafc',dot:'#94a3b8'},
- {bg:['#ff8fab','#ffb3c6'],ink:'#4a0d1c',dot:'#fff0f3'}
-];
-const SHAPES=['Circle','Rounded','Burst','Shield'];
-
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
+
+function edge(c){const n=parseInt(c.slice(1),16);return((n>>16)*.3+((n>>8)&255)*.6+(n&255)*.1)>160?'#111111':'#ffffff';}
 
 function shapePath(ctx,shape,r){
   ctx.beginPath();
-  if(shape==='Circle'){ctx.arc(0,0,r,0,Math.PI*2);}
-  else if(shape==='Rounded'){const s=r*1.62,k=r*0.36;ctx.roundRect(-s/2,-s/2,s,s,k);}
-  else if(shape==='Burst'){const pts=14,inner=.82;for(let i=0;i<pts*2;i++){const a=i*Math.PI/pts-Math.PI/2,rad=i%2?r*inner:r;i?ctx.lineTo(Math.cos(a)*rad,Math.sin(a)*rad):ctx.moveTo(Math.cos(a)*rad,Math.sin(a)*rad);}ctx.closePath();}
-  else {const w=r*1.62,h=r*1.92;ctx.moveTo(-w/2,-h/2+8);ctx.lineTo(w/2,-h/2+8);ctx.lineTo(w/2,h*.06);ctx.quadraticCurveTo(w/2,h*.42,0,h/2);ctx.quadraticCurveTo(-w/2,h*.42,-w/2,h*.06);ctx.closePath();}
+  const star=(pts,inner)=>{for(let i=0;i<pts*2;i++){const a=i*Math.PI/pts-Math.PI/2,d=i%2?r*inner:r;i?ctx.lineTo(Math.cos(a)*d,Math.sin(a)*d):ctx.moveTo(Math.cos(a)*d,Math.sin(a)*d);}};
+  if(shape==='Circle')ctx.arc(0,0,r,0,Math.PI*2);
+  else if(shape==='Rounded'){const s=r*1.62;ctx.roundRect(-s/2,-s/2,s,s,r*.36);}
+  else if(shape==='Burst')star(14,.82);
+  else if(shape==='Seal')star(32,.93);
+  else if(shape==='Square')ctx.rect(-r*.82,-r*.82,r*1.64,r*1.64);
+  else if(shape==='Hexagon'){for(let i=0;i<6;i++){const a=i*Math.PI/3;i?ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r):ctx.moveTo(r,0);}}
+  else if(shape==='Heart'){ctx.moveTo(0,r*.98);ctx.bezierCurveTo(-r*1.5,r*.05,-r*.9,-r*1.25,0,-r*.5);ctx.bezierCurveTo(r*.9,-r*1.25,r*1.5,r*.05,0,r*.98);}
+  else{const w=r*1.62,h=r*1.92;ctx.moveTo(-w/2,-h/2+8);ctx.lineTo(w/2,-h/2+8);ctx.lineTo(w/2,h*.06);ctx.quadraticCurveTo(w/2,h*.42,0,h/2);ctx.quadraticCurveTo(-w/2,h*.42,-w/2,h*.06);}
+  ctx.closePath();
 }
 
 function splitLines(words,n){
   let best={lines:null,score:Infinity};
   (function rec(i,left,cur){
-    if(left===1){const l=words.slice(i).join(' ');const cand=cur.concat([l]);
-      const score=Math.max.apply(null,cand.map(s=>s.length));
-      if(score<best.score){best.score=score;best.lines=cand;}return;}
-    for(let j=i+1;j<=words.length-(left-1);j++){rec(j,left-1,cur.concat([words.slice(i,j).join(' ')]));}
+    if(left===1){const cand=cur.concat([words.slice(i).join(' ')]);
+      const score=Math.max(...cand.map(s=>s.length));
+      if(score<best.score)best={lines:cand,score};return;}
+    for(let j=i+1;j<=words.length-(left-1);j++)rec(j,left-1,cur.concat([words.slice(i,j).join(' ')]));
   })(0,n,[]);
   return best.lines;
 }
@@ -147,9 +148,7 @@ function fitFont(ctx,lines,font,maxW,maxH){
   let size=168;
   while(size>26){
     ctx.font=size+'px "'+font+'"';
-    const w=Math.max.apply(null,lines.map(l=>ctx.measureText(l).width));
-    const h=lines.length*size*1.04;
-    if(w<=maxW&&h<=maxH)break;
+    if(Math.max(...lines.map(l=>ctx.measureText(l).width))<=maxW&&lines.length*size*1.04<=maxH)break;
     size-=2;
   }
   return size;
@@ -166,118 +165,92 @@ function grain(ctx,r,n,rnd){
 }
 
 function drawBadge(ctx,opt){
-  const rnd=rng(opt.seed), pal=PALS[opt.pal%PALS.length];
-  const shape=opt.shape, font=opt.font, r=S*.415;
+  const rnd=rng(opt.seed), pal=opt.pal, shape=opt.shape, font=opt.font, r=S*.415;
   ctx.clearRect(0,0,S,S);
   ctx.save();ctx.translate(S/2,S/2);
-
-  // sticker white edge
   shapePath(ctx,shape,r+16);
   ctx.fillStyle='#ffffff';ctx.fill();
   ctx.lineWidth=6;ctx.strokeStyle='#0b0d12';ctx.stroke();
-<p style="text-align:center;padding:20px">
-<a href="https://ko-fi.com/tipraynenotcows">Tip me on Ko-fi</a> ·
-<a href="support.html">Send X Money</a><br><br>
-<a href="how-to.html">How to</a> ·
-<a href="about.html">About</a> ·
-<a href="contact.html">Contact</a> ·
-<a href="privacy.html">Privacy</a>
-</p>
-  // body
   shapePath(ctx,shape,r);
-  const g=ctx.createLinearGradient(-r,-r,r,r);
-  const flip=rnd()>.5;
-  g.addColorStop(0,flip?pal.bg[0]:pal.bg[1]);
-  g.addColorStop(1,flip?pal.bg[1]:pal.bg[0]);
+  const g=ctx.createLinearGradient(-r,-r,r,r), flip=rnd()>.5;
+  g.addColorStop(0,pal.bg[flip?0:1]);
+  g.addColorStop(1,pal.bg[flip?1:0]);
   ctx.fillStyle=g;ctx.fill();
   ctx.save();ctx.clip();grain(ctx,r,900,rnd);ctx.restore();
-
-  // inner ring
-  ctx.save();
   shapePath(ctx,shape,r-14);
   ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.18)';ctx.stroke();
-  ctx.restore();
-
-  // sparkles
   const sp=3+Math.floor(rnd()*4);
   for(let i=0;i<sp;i++){
-    const a=rnd()*Math.PI*2,d=r*(0.62+rnd()*0.26);
-    const x=Math.cos(a)*d,y=Math.sin(a)*d,s2=6+rnd()*10;
-    ctx.save();ctx.translate(x,y);ctx.rotate(rnd()*Math.PI);
+    const a=rnd()*Math.PI*2,d=r*(0.62+rnd()*0.26),s2=6+rnd()*10;
+    ctx.save();ctx.translate(Math.cos(a)*d,Math.sin(a)*d);ctx.rotate(rnd()*Math.PI);
     ctx.fillStyle=pal.dot;ctx.globalAlpha=.9;
     ctx.beginPath();
-    for(let k=0;k<8;k++){const ang=k*Math.PI/4,rad=k%2?s2*.34:s2;k?ctx.lineTo(Math.cos(ang)*rad,Math.sin(ang)*rad):ctx.moveTo(Math.cos(ang)*rad,Math.sin(ang)*rad);}
+    for(let k=0;k<8;k++){const g2=k*Math.PI/4,rad=k%2?s2*.34:s2;k?ctx.lineTo(Math.cos(g2)*rad,Math.sin(g2)*rad):ctx.moveTo(Math.cos(g2)*rad,Math.sin(g2)*rad);}
     ctx.closePath();ctx.fill();ctx.restore();
   }
-
-  // text
   const words=opt.text.trim().split(/\s+/).filter(Boolean);
   if(words.length){
-    const nLines=Math.min(words.length,words.length<=2?words.length:3);
-    const lines=splitLines(words,nLines).map(l=>l.toUpperCase());
-    const maxW=r*1.42, maxH=r*1.36;
-    const size=fitFont(ctx,lines,font,maxW,maxH);
+    const lines=splitLines(words,Math.min(words.length,3)).map(l=>l.toUpperCase());
+    const heart=shape==='Heart';
+    const size=fitFont(ctx,lines,font,r*(heart?1.2:1.42),r*(heart?.9:1.36));
     ctx.font=size+'px "'+font+'"';
     ctx.textAlign='center';ctx.textBaseline='middle';
-    const lh=size*1.04, total=lines.length*lh, start=-total/2+lh/2;
-    ctx.save();ctx.rotate((rnd()-.5)*0.06);
+    const lh=size*1.04, start=-lines.length*lh/2+lh/2-(heart?r*.1:0);
+    ctx.rotate((rnd()-.5)*0.06);
     lines.forEach((line,i)=>{
       const y=start+i*lh;
       ctx.lineJoin='round';ctx.miterLimit=2;
       ctx.lineWidth=Math.max(8,size*0.13);
-      ctx.strokeStyle='#ffffff';
-      ctx.strokeText(line,0,y);
-      ctx.fillStyle=pal.ink;
-      ctx.fillText(line,0,y);
+      ctx.strokeStyle=edge(pal.ink);ctx.strokeText(line,0,y);
+      ctx.fillStyle=pal.ink;ctx.fillText(line,0,y);
     });
-    ctx.restore();
   }
   ctx.restore();
 }
 
 function drawPhoto(ctx,opt){
-  const rnd=rng(opt.seed), pal=PALS[opt.pal%PALS.length];
+  const pal=opt.pal, pad=34, box=S-pad*2;
   ctx.clearRect(0,0,S,S);
-  const pad=34, box=S-pad*2;
   ctx.save();
-  ctx.fillStyle='#ffffff';
+  ctx.fillStyle=opt.frame;
   ctx.beginPath();ctx.roundRect(pad-14,pad-14,box+28,box+28,44);ctx.fill();
   ctx.lineWidth=5;ctx.strokeStyle='#0b0d12';ctx.stroke();
   ctx.beginPath();ctx.roundRect(pad,pad,box,box,34);ctx.clip();
-  const im=opt.img;
-  const sc=Math.max(box/im.naturalWidth, box/im.naturalHeight);
+  const im=opt.img, sc=Math.max(box/im.naturalWidth, box/im.naturalHeight);
   const w=im.naturalWidth*sc,h=im.naturalHeight*sc;
   ctx.drawImage(im,pad+(box-w)/2,pad+(box-h)/2,w,h);
   ctx.restore();
   if(opt.text.trim()){
     const words=opt.text.trim().split(/\s+/);
     const lines=splitLines(words,Math.min(words.length,2)).map(l=>l.toUpperCase());
-    const font=opt.font==='Auto mix'?'Archivo Black':opt.font;
-    const size=fitFont(ctx,lines,font,S*0.82,S*0.26);
-    ctx.font=size+'px "'+font+'"';ctx.textAlign='center';ctx.textBaseline='middle';
+    const size=fitFont(ctx,lines,opt.font,S*0.82,S*0.26);
+    ctx.font=size+'px "'+opt.font+'"';ctx.textAlign='center';ctx.textBaseline='middle';
     const lh=size*1.02,total=lines.length*lh;
     lines.forEach((line,i)=>{
       const y=S-56-total/2+lh/2+i*lh;
       ctx.lineJoin='round';ctx.lineWidth=Math.max(8,size*0.16);
-      ctx.strokeStyle='#ffffff';ctx.strokeText(line,S/2,y);
+      ctx.strokeStyle=edge(pal.ink);ctx.strokeText(line,S/2,y);
       ctx.fillStyle=pal.ink;ctx.fillText(line,S/2,y);
     });
   }
 }
 
 async function ensureFonts(){
-  const list=FONTS.map(f=>document.fonts.load('80px "'+f+'"'));
-  try{await Promise.all(list);}catch(e){}
+  try{await Promise.all(FONTS.map(f=>document.fonts.load('80px "'+f+'"')));}catch(e){}
 }
 
 function pick(opts,val,rnd){
-  if(val!=='Auto mix')return val;
-  return opts[Math.floor(rnd()*opts.length)];
+  return val!=='Auto mix'?val:opts[Math.floor(rnd()*opts.length)];
+}
+
+function palette(rnd){
+  const v=$('#color').value;
+  if(v==='My colors')return{bg:[$('#c1').value,$('#c2').value],ink:$('#ci').value,dot:'#ffffff'};
+  return PALS.find(p=>p.name===v)||PALS[Math.floor(rnd()*PALS.length)];
 }
 
 $('#go').addEventListener('click', async ()=>{
-  const text=$('#text').value.trim();
-  const cap=$('#cap').value.trim();
+  const text=$('#text').value.trim(), cap=$('#cap').value.trim();
   if(mode==='photo'&&!photoImg){status.textContent='Pick a photo first.';return;}
   if(mode==='badge'&&!text){status.textContent='Type the words for the badge.';return;}
   const n=parseInt($('#count').value,10);
@@ -289,15 +262,10 @@ $('#go').addEventListener('click', async ()=>{
   const ctx=cv.getContext('2d');
   const seedBase=Math.floor(Math.random()*1e6);
   for(let i=0;i<n;i++){
-    const seed=seedBase+i*7919;
-    const rnd=rng(seed);
-    const opt={
-      seed, text: mode==='photo'?(cap||''):text,
-      font: pick(FONTS,$('#font').value,rnd),
-      shape: pick(SHAPES,$('#shape').value,rnd),
-      pal: Math.floor(rnd()*PALS.length),
-      img: photoImg
-    };
+    const seed=seedBase+i*7919, rnd=rng(seed);
+    const font=pick(FONTS,$('#font').value,rnd), shape=pick(SHAPES,$('#shape').value,rnd), pal=palette(rnd);
+    const opt={seed,font,shape,pal,text:mode==='photo'?cap:text,img:photoImg,
+      frame:$('#color').value==='Auto mix'?'#ffffff':pal.bg[0]};
     if(mode==='photo')drawPhoto(ctx,opt); else drawBadge(ctx,opt);
     const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
     const name=base+'-'+String(i+1).padStart(2,'0')+'.png';
