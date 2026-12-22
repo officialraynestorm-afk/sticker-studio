@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
 <title>Sticker Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -176,7 +175,14 @@ function drawBadge(ctx,opt){
   shapePath(ctx,shape,r+16);
   ctx.fillStyle='#ffffff';ctx.fill();
   ctx.lineWidth=6;ctx.strokeStyle='#0b0d12';ctx.stroke();
-
+<p style="text-align:center;padding:20px">
+<a href="https://ko-fi.com/tipraynenotcows">Tip me on Ko-fi</a> ·
+<a href="support.html">Send X Money</a><br><br>
+<a href="how-to.html">How to</a> ·
+<a href="about.html">About</a> ·
+<a href="contact.html">Contact</a> ·
+<a href="privacy.html">Privacy</a>
+</p>
   // body
   shapePath(ctx,shape,r);
   const g=ctx.createLinearGradient(-r,-r,r,r);
